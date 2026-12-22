@@ -16,18 +16,18 @@ input{background:#fff;color:#4a1027;padding:10px 20px}
 </head>
 <body>
 <main id="ask">
-<h1>Would you go with me on a date?</h1>
+<h1>WILL YOU GO ON A DATE WITH ME?</h1>
 <button id="yes">Yes</button>
 <button id="no" tabindex="-1">No</button>
 </main>
 <main id="hurt" hidden>
-<img src="hurt.png" alt="Are you trying to hurt my feelings? Because, if so, you are succeeding." style="width:min(90vw,480px)"><br>
+<img src="hurt.gif" alt="Are you trying to hurt my feelings? Because, if so, you are succeeding." style="width:min(90vw,480px)"><br>
 <button id="again">Another try</button>
 </main>
-<main id="sure1" hidden><h1>ARE YOU SURE? Aren't you a lesbian?</h1><button data-go="sure2">Yes</button></main>
-<main id="sure2" hidden><h1>ASTAGFIRULLAH, what are you doing? Are you sure?</h1><button data-go="pick">Yes</button></main>
+<main id="sure1" hidden><h1>Hold on… YOU said yes? Aren’t you a lesbian? 💀</h1><button data-go="sure2">Yes</button></main>
+<main id="sure2" hidden><h1>ASTAGFIRULLAH! WHAT ARE YOU DOING?! ARE YOU SURE?! MY CLASSMATE WILL BE HEARTBROKEN!</h1><button data-go="pick">Yes</button></main>
 <main id="pick" hidden>
-<h1>Choose a date then?</h1>
+<h1>Choose a DATE then?</h1>
 <input type="date" id="day" aria-label="Choose a date">
 <button id="ok">Confirm</button>
 <p id="msg" aria-live="polite"></p>
@@ -53,7 +53,7 @@ $('again').onclick=()=>{clearTimeout(timer);start=0;free=false;no.removeAttribut
 $('yes').onclick=()=>go('sure1');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('day').min=t.toISOString().slice(0,10);
-$('ok').onclick=()=>{$('msg').textContent=$('day').value?"It's a date! Oh, I can't see the date. I am a noob web developer, can you take a screenshot and give it to me?":'Choose a date first.'};
+$('ok').onclick=()=>{$('msg').textContent=$('day').value?"IT'S A DATE! ❤️ Wait… I can't actually see the date. 😭 I'm just a noob web developer, okay? Take a screenshot and send it to me, please! 💀":'Choose a date first.'};
 </script>
 </body>
 </html>
