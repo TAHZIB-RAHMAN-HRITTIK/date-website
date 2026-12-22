@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A question for you</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#ffe3ea;color:#4a1027;font:18px system-ui,sans-serif}
+main{padding:20px}
+h1{font-size:clamp(28px,7vw,52px);max-width:14ch;margin:0 auto 32px}
+button,input{font:600 20px system-ui,sans-serif;padding:14px 34px;border-radius:99px;border:2px solid #c92f5a}
+button{cursor:pointer;margin:8px;background:#c92f5a;color:#fff}
+#no{background:#fff;color:#c92f5a;transition:left .15s,top .15s}
+input{background:#fff;color:#4a1027;padding:10px 20px}
+</style>
+</head>
+<body>
+<main id="ask">
+<h1>Would you go with me on a date?</h1>
+<button id="yes">Yes</button>
+<button id="no" tabindex="-1">No</button>
+</main>
+<main id="hurt" hidden>
+<img src="hurt.png" alt="Are you trying to hurt my feelings? Because, if so, you are succeeding." style="width:min(90vw,480px)"><br>
+<button id="again">Another try</button>
+</main>
+<main id="sure1" hidden><h1>ARE YOU SURE? Aren't you a lesbian?</h1><button data-go="sure2">Yes</button></main>
+<main id="sure2" hidden><h1>ASTAGFIRULLAH, what are you doing? Are you sure?</h1><button data-go="pick">Yes</button></main>
+<main id="pick" hidden>
+<h1>Choose a date then?</h1>
+<input type="date" id="day" aria-label="Choose a date">
+<button id="ok">Confirm</button>
+<p id="msg" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),no=$('no');
+let start=0,free=false,timer;
+function go(id){document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id)}
+function run(e){
+  if(free)return;
+  if(e)e.preventDefault();
+  if(!start){start=Date.now();timer=setTimeout(()=>free=true,10000)}
+  const w=innerWidth-no.offsetWidth-20,h=innerHeight-no.offsetHeight-20,old=no.getBoundingClientRect();
+  let x,y,n=0;
+  do{x=10+Math.random()*w;y=10+Math.random()*h}while(Math.hypot(x-old.left,y-old.top)<150&&++n<30);
+  Object.assign(no.style,{position:'fixed',margin:0,left:x+'px',top:y+'px'});
+}
+no.onpointerenter=run;
+no.onpointerdown=e=>{if(!free){run(e);e.stopPropagation();no.dodged=true}else no.dodged=false};
+no.onclick=()=>{if(free&&!no.dodged)go('hurt');else{no.dodged=false;run()}};
+addEventListener('pointermove',e=>{const b=no.getBoundingClientRect();if(!$('ask').hidden&&Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<90)run()});
+$('again').onclick=()=>{clearTimeout(timer);start=0;free=false;no.removeAttribute('style');go('ask')};
+$('yes').onclick=()=>go('sure1');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('day').min=t.toISOString().slice(0,10);
+$('ok').onclick=()=>{$('msg').textContent=$('day').value?"It's a date! Oh, I can't see the date. I am a noob web developer, can you take a screenshot and give it to me?":'Choose a date first.'};
+</script>
+</body>
+</html>
