@@ -27,17 +27,17 @@ input{background:#fff;color:#4a1027;padding:10px 20px}
 <button id="again">Another try</button>
 </main>
 <main id="sure1" hidden><h1>Hold on… YOU said yes? Aren’t you a lesbian? 💀</h1>
-<img src="sure1.gif" alt="1"style="width:min(40vw,240px)"><br>
+<img src="sure1.gif" alt="1"style="width:min(20vw,180px)"><br>
 <button data-go="sure2">Yes</button></main>
-<main id="sure2" hidden><h1>ASTAGFIRULLAH! WHAT ARE YOU DOING?! ARE YOU SURE?! MY CLASSMATE WILL BE HEARTBROKEN!</h1>
-<img src="sure2.gif" alt="2"style="width:min(40vw,240px)"><br>
+<main id="sure2" hidden><h2>ASTAGFIRULLAH! WHAT ARE YOU DOING?! ARE YOU SURE?! MY CLASSMATE WILL BE HEARTBROKEN!</h2>
+<img src="sure2.gif" alt="2"style="width:min(100vw,360px)"><br>
 <button data-go="pick">Yes</button></main>
 <main id="pick" hidden>
 <h1>Choose a DATE then?</h1>
 <input type="date" id="day" aria-label="Choose a date">
 <button id="ok">Confirm</button>
 <p id="msg" aria-live="polite"></p>
-</main>  
+</main>
 <main id="busy" hidden>
 <img src="busy.gif" alt="3"style="width:min(40vw,240px)"><br>
 <h1>SORRY, I AM BUSY THAT DAY</h1>
@@ -46,11 +46,10 @@ input{background:#fff;color:#4a1027;padding:10px 20px}
 
 <script>
 const $=id=>document.getElementById(id),no=$('no');
-let start=0,free=false,timer;
+let start=0,free=false,dodged=false,timer,wasBusy=false;
 function go(id){document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id)}
-function run(e){
+function run(){
   if(free)return;
-  if(e)e.preventDefault();
   if(!start){start=Date.now();timer=setTimeout(()=>free=true,10000)}
   const w=innerWidth-no.offsetWidth-20,h=innerHeight-no.offsetHeight-20,old=no.getBoundingClientRect();
   let x,y,n=0;
@@ -58,14 +57,21 @@ function run(e){
   Object.assign(no.style,{position:'fixed',margin:0,left:x+'px',top:y+'px'});
 }
 no.onpointerenter=run;
-no.onpointerdown=e=>{if(!free){run(e);e.stopPropagation();no.dodged=true}else no.dodged=false};
-no.onclick=()=>{if(free&&!no.dodged)go('hurt');else{no.dodged=false;run()}};
-addEventListener('pointermove',e=>{const b=no.getBoundingClientRect();if(!$('ask').hidden&&Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<90)run()});
+no.onpointerdown=e=>{dodged=!free;if(dodged){e.preventDefault();run()}};
+no.onclick=()=>{if(free&&!dodged)go('hurt');else run()};
+addEventListener('pointermove',e=>{
+  const b=no.getBoundingClientRect();
+  if(!$('ask').hidden&&Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<90)run();
+});
 $('again').onclick=()=>{clearTimeout(timer);start=0;free=false;no.removeAttribute('style');go('ask')};
 $('yes').onclick=()=>go('sure1');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('day').min=t.toISOString().slice(0,10);
-$('ok').onclick=()=>{$('msg').textContent=$('day').value?"IT'S A DATE! ❤️ Wait… I can't actually see the date. 😭 I'm just a noob web developer, okay? Take a screenshot and send it to me, please! 💀":'Choose a date first.'};
+$('ok').onclick=()=>{
+  if(!$('day').value){$('msg').textContent='Choose a date first.';return}
+  if(!wasBusy){wasBusy=true;go('busy');return}
+  $('msg').textContent="It's a date! Oh, I can't see the date. I am a noob web developer, can you take a screenshot and give it to me?";
+};
 $('retry').onclick=()=>{$('day').value='';$('msg').textContent='';go('pick')};
 </script>
 </body>
