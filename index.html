@@ -26,10 +26,10 @@ input{background:#fff;color:#4a1027;padding:10px 20px}
 <img src="hurt.gif" alt="Are you trying to hurt my feelings? Because, if so, you are succeeding." style="width:min(90vw,480px)"><br>
 <button id="again">Another try</button>
 </main>
-<main id="sure1" hidden><h1>Hold on… YOU said yes? Aren’t you a lesbian? 💀</h1>
+<main id="sure1" hidden><h1>Hold on… YOU said yes? Aren’t you a lesbian? </h1>
 <img src="sure1.gif" alt="1"style="width:min(20vw,180px)"><br>
 <button data-go="sure2">Yes</button></main>
-<main id="sure2" hidden><h2>ASTAGFIRULLAH! WHAT ARE YOU DOING?! ARE YOU SURE?! MY CLASSMATE WILL BE HEARTBROKEN!</h2>
+<main id="sure2" hidden><h2>ASTAGFIRULLAH! What are you doing?! MY CLASSMATE will be heartbroken! ARE YOU SURE?! </h2>
 <img src="sure2.gif" alt="2"style="width:min(100vw,360px)"><br>
 <button data-go="pick">Yes</button></main>
 <main id="pick" hidden>
@@ -70,7 +70,7 @@ const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('day').m
 $('ok').onclick=()=>{
   if(!$('day').value){$('msg').textContent='Choose a date first.';return}
   if(!wasBusy){wasBusy=true;go('busy');return}
-  $('msg').textContent="It's a date! Oh, I can't see the date. I am a noob web developer, can you take a screenshot and give it to me?";
+  $('msg').textContent="It's a date! Oh, I can't see the date. I am a noob web developer; can you take a screenshot and give it to me?";
 };
 $('retry').onclick=()=>{$('day').value='';$('msg').textContent='';go('pick')};
 </script>
