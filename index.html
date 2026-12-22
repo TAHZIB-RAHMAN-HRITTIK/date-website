@@ -27,13 +27,21 @@ input{background:#fff;color:#4a1027;padding:10px 20px}
 <button id="again">Another try</button>
 </main>
 <main id="sure1" hidden><h1>Hold on… YOU said yes? Aren’t you a lesbian? 💀</h1><button data-go="sure2">Yes</button></main>
+  <img src="sure1.gif" alt=""style="width:min(40vw,240px)"><br>
 <main id="sure2" hidden><h1>ASTAGFIRULLAH! WHAT ARE YOU DOING?! ARE YOU SURE?! MY CLASSMATE WILL BE HEARTBROKEN!</h1><button data-go="pick">Yes</button></main>
+    <img src="sure2.gif" alt=""style="width:min(40vw,240px)"><br>
 <main id="pick" hidden>
 <h1>Choose a DATE then?</h1>
 <input type="date" id="day" aria-label="Choose a date">
 <button id="ok">Confirm</button>
 <p id="msg" aria-live="polite"></p>
+  
+<main id="busy" hidden>
+<img src="busy.gif" alt="" onerror="this.remove()">
+<h1>SORRY, I AM BUSY THAT DAY</h1>
+<button id="retry">Try again</button>
 </main>
+
 <script>
 const $=id=>document.getElementById(id),no=$('no');
 let start=0,free=false,timer;
@@ -56,6 +64,7 @@ $('yes').onclick=()=>go('sure1');
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());$('day').min=t.toISOString().slice(0,10);
 $('ok').onclick=()=>{$('msg').textContent=$('day').value?"IT'S A DATE! ❤️ Wait… I can't actually see the date. 😭 I'm just a noob web developer, okay? Take a screenshot and send it to me, please! 💀":'Choose a date first.'};
+$('retry').onclick=()=>{$('day').value='';$('msg').textContent='';go('pick')};
 </script>
 </body>
 </html>
